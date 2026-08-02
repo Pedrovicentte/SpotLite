@@ -1,7 +1,8 @@
 import sys
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import *
-from spotipy import SpotifyAPI
+from spotify import SpotifyAPI
+from header import HeaderWidget, MusicWidget, MusicPlayer
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -10,9 +11,14 @@ class MainWindow(QMainWindow):
         # config da janela principal
         self.setWindowTitle('SpotLite')
         self.setFixedSize(QSize(400,500)) # X=400 Y=500
-        self.window = QWidget()
-
-        header = QVBoxLayout()      
+        
+        window = QWidget()
+        self.setCentralWidget(window)
+        
+        layout = QVBoxLayout(window)
+        layout.addWidget(HeaderWidget())
+        layout.addWidget(MusicWidget())
+        layout.addWidget(MusicPlayer())    
        
 app = QApplication(sys.argv)
 janela = MainWindow()
