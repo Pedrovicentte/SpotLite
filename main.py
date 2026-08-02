@@ -1,7 +1,7 @@
 import sys
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import *
-from widgets import HeaderWidget, MusicWidget, MusicPlayer
+from view.widgets import HeaderWidget, MusicWidget, MusicPlayer
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -20,6 +20,10 @@ class MainWindow(QMainWindow):
         layout.addWidget(MusicPlayer())    
        
 app = QApplication(sys.argv)
+
+with open("assets/style.qss", "r", encoding="utf-8") as file:
+    app.setStyleSheet(file.read())
+    
 janela = MainWindow()
 janela.show()
 

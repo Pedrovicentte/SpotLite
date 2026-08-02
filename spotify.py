@@ -18,17 +18,13 @@ class SpotifyAPI:
 )
     def name(self):
         user = self.sp.current_user()
-        name = user['display_name"']
+        name = user['display_name']
         return name
 
     def image_user(self):
         user = self.sp.current_user()
         if user['images']:
-            image_user = user['images'][0]['url']
-            
-            return image_user
+            url = user['images'][0]['url']
+            resposta = requests.get(url)
+            return resposta.content
         return None
-    
-sp = SpotifyAPI()
-
-print(sp.image_user())

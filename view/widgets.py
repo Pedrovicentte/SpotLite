@@ -1,5 +1,5 @@
-import sys
-from PyQt6.QtCore import QSize, Qt
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import *
 from spotify import SpotifyAPI
 
@@ -10,8 +10,19 @@ class HeaderWidget(QWidget):
         self.sp = SpotifyAPI()
         
         layout = QHBoxLayout(self)
+        pixmap = QPixmap()
         
-        self.avatar_label = QLabel("[Foto]")
+        pixmap.loadFromData(self.sp.image_user())
+        
+        pixmap = pixmap.scaled(
+            50,
+            50,
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation
+            )
+        
+        self.avatar_label = QLabel()
+        self.avatar_label.setPixmap(pixmap)
         self.name_label = QLabel(self.sp.name())
         self.theme_button = QPushButton("Light")
         
@@ -21,6 +32,7 @@ class HeaderWidget(QWidget):
         layout.addWidget(self.name_label)
         layout.addStretch()
         layout.addWidget(self.theme_button)
+        
     
 class MusicWidget(QWidget):
         def __init__(self):
