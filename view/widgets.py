@@ -1,16 +1,18 @@
 import sys
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import *
+from spotify import SpotifyAPI
 
 class HeaderWidget(QWidget):
     def __init__(self):
         super().__init__()
         
-        frame = QFrame()
+        self.sp = SpotifyAPI()
+        
         layout = QHBoxLayout(self)
         
         self.avatar_label = QLabel("[Foto]")
-        self.name_label = QLabel("My Name")
+        self.name_label = QLabel(self.sp.name())
         self.theme_button = QPushButton("Light")
         
         layout.setAlignment(Qt.AlignmentFlag.AlignTop)
@@ -30,7 +32,7 @@ class MusicWidget(QWidget):
             self.music_image = QLabel("[MUSIC WIDGET]")
             self.music_name_label = QLabel("MUSIC NAME")
             
-            layout.setAlignment(Qt.AlignmentFlag.AlignJustify)
+            layout.setAlignment(Qt.AlignmentFlag.AlignHCenter)
             layout.addWidget(self.playlist_name_label)
             layout.addWidget(self.music_image)
             layout.addWidget(self.music_name_label)
@@ -42,11 +44,8 @@ class MusicPlayer(QWidget):
         layout = QHBoxLayout(self)
         
         self.previous_song = QPushButton("PREVIOUS SONG")
-        layout.addStretch()
         self.pause_button = QPushButton("PAUSE/PLAY")
-        layout.addStretch()
         self.next_song = QPushButton("NEXT SONG")
-        layout.addStretch()
         
         
         layout.setAlignment(

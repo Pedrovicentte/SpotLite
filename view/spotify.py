@@ -1,5 +1,6 @@
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
+import requests
 import dotenv
 import os
 
@@ -15,8 +16,19 @@ class SpotifyAPI:
             scope="user-library-read"
     )
 )
-    def user(self):
-        return self.sp.current_user()
+    def name(self):
+        user = self.sp.current_user()
+        name = user['display_name"']
+        return name
 
-    def current_music(self):
-        return self.sp.current_playback()
+    def image_user(self):
+        user = self.sp.current_user()
+        if user['images']:
+            image_user = user['images'][0]['url']
+            
+            return image_user
+        return None
+    
+sp = SpotifyAPI()
+
+print(sp.image_user())
