@@ -1,8 +1,8 @@
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
-import requests
 import dotenv
 import os
+from pprint import pprint
 
 dotenv.load_dotenv()
 
@@ -13,9 +13,16 @@ class SpotifyAPI:
             client_id=os.getenv("CLIENT_ID"),
             client_secret=os.getenv("CLIENT_SECRET"),
             redirect_uri=os.getenv("REDIRECT_URI"),
-            scope="user-library-read"
-    )
-)
+            scope = (
+                "user-read-private "
+                "user-library-read "
+                "user-read-playback-state "
+                "user-read-currently-playing "
+                "user-modify-playback-state"
+                )
+            )
+        )
+    # USUARIO
     def name(self):
         user = self.sp.current_user()
         name = user['display_name']
@@ -24,7 +31,29 @@ class SpotifyAPI:
     def image_user(self):
         user = self.sp.current_user()
         if user['images']:
-            url = user['images'][0]['url']
-            resposta = requests.get(url)
-            return resposta.content
+            return user['images'][0]['url']
         return None
+    
+    # SONGS 
+    def playlist_name(self):
+        track = self.sp.current_playback()
+
+        context = track.get("context")
+        if context and context["type"] == "playlist":
+            playlist_id = context["uri"].split(":")[-1]
+            playlist = self.sp.playlist(playlist_id)
+            return playlist["name"]
+        return f"Nenhuma playlist em reprodução."
+    
+    def music_image(self):
+        track = self.sp.current_playback()
+        return track['item']['album']['images'][1]['url']
+
+    def music_name(self):
+        track = self.sp.current_playback()
+        if track is None:
+            return f"Nenhuma música tocando."
+        return f"Artist: {track['item']['artists'][0]['name']} |  Song: {track['item']['name']}"
+    
+sp = SpotifyAPI()
+sp.playlist_name()
