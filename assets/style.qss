@@ -1,3 +1,4 @@
+/*ESTILO DO HEADER*/
 QWidget#HeaderWidget {
     background-color: #181818;
     border-radius: 5px;
@@ -20,4 +21,12 @@ QWidget#HeaderWidget QPushButton {
 
 QWidget#HeaderWidget QPushButton:hover {
     background-color: #1ED760;
+}
+
+/*ESTILO DAS MUSICAS*/
+
+QWidget#MusicWidget QLabel{
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
 }

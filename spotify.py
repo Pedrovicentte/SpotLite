@@ -22,21 +22,29 @@ class SpotifyAPI:
                 )
             )
         )
+    
+    # GETS
+    def current_playback(self):
+        return self.sp.current_playback()
+
+    def current_user(self):
+        return self.sp.current_user()
+    
     # USUARIO
     def name(self):
-        user = self.sp.current_user()
+        user = self.current_user()
         name = user['display_name']
         return name
 
     def image_user(self):
-        user = self.sp.current_user()
+        user = self.current_user()
         if user['images']:
             return user['images'][0]['url']
         return None
     
     # SONGS 
     def playlist_name(self):
-        track = self.sp.current_playback()
+        track = self.current_playback()
 
         context = track.get("context")
         if context and context["type"] == "playlist":
@@ -46,14 +54,12 @@ class SpotifyAPI:
         return f"Nenhuma playlist em reprodução."
     
     def music_image(self):
-        track = self.sp.current_playback()
+        track = self.current_playback()
         return track['item']['album']['images'][1]['url']
 
     def music_name(self):
-        track = self.sp.current_playback()
+        track = self.current_playback()
         if track is None:
             return f"Nenhuma música tocando."
-        return f"Artist: {track['item']['artists'][0]['name']} |  Song: {track['item']['name']}"
+        return f"Artist: {track['item']['artists'][0]['name']} \n Song: {track['item']['name']}"
     
-sp = SpotifyAPI()
-sp.playlist_name()
