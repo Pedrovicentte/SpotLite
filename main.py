@@ -16,6 +16,7 @@ class MainWindow(QMainWindow):
         window = QWidget()
         self.setCentralWidget(window)
 
+
         layout = QVBoxLayout(window)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(10)

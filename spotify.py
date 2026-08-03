@@ -46,15 +46,19 @@ class SpotifyAPI:
     def playlist_name(self):
         track = self.current_playback()
 
+        if track is None:
+            return "Spotify inativo"
+        
         context = track.get("context")
         if context and context["type"] == "playlist":
             playlist_id = context["uri"].split(":")[-1]
             playlist = self.sp.playlist(playlist_id)
             return playlist["name"]
-        return f"Nenhuma playlist em reprodução."
     
     def music_image(self):
         track = self.current_playback()
+        if track is None:
+            return None 
         return track['item']['album']['images'][1]['url']
 
     def music_name(self):

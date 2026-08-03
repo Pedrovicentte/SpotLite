@@ -30,3 +30,75 @@ QWidget#MusicWidget QLabel{
     font-size: 16px;
     font-weight: bold;
 }
+
+/*ESTILO DO PLAYER*/
+
+QWidget#MusicPlayer{
+    background-color: #181818;
+}
+#controleBtn {
+    background-color: transparent;
+    border: none;
+    padding: 10px;
+}
+
+#controleBtn:hover {
+    background-color: rgba(255, 255, 255, 0.1); 
+    border-radius: 5px;
+}
+
+/* O botão redondo principal (Play/Pause) */
+#playBtn {
+background-color: white; 
+    border: none;
+    width: 64px;             /* Aumentou de 50 para 64 */
+    height: 64px;            /* Aumentou de 50 para 64 */
+    border-radius: 32px;    
+}
+
+#playBtn:hover {
+    background-color: #e0e0e0; 
+}
+
+/*BARRA DE PROGRESSO*/
+#barraProgresso {
+    background: transparent;
+    border: none;
+    outline: none;
+    height: 4px;
+}
+
+#barraProgresso:focus {
+    border: none;
+    outline: none;
+}
+
+#barraProgresso::groove:horizontal {
+    height: 4px;
+    background: #404040;
+    border-radius: 2px;
+}
+
+#barraProgresso::add-page:horizontal {
+    background: #4d4d4d; /* Um cinza levemente mais claro que o fundo do seu app */
+    border-radius: 2px;
+    height: 4px;
+}
+
+#barraProgresso::sub-page:horizontal {
+    background: white; 
+    border-radius: 2px;
+    height: 4px;
+}
+
+#barraProgresso::handle:horizontal {
+    background: transparent; /* Fica invisível por padrão */
+    width: 8px;
+    height: 12px;
+    margin: -4px 0; /* Centraliza a bolinha no trilho de 4px */
+    border-radius: 6px;
+}
+
+#barraProgresso:hover::handle:horizontal {
+    background: white;
+}

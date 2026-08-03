@@ -34,11 +34,25 @@ class MusicWidget(QWidget):
         
         # 4. Cria um timer para atualizar 
         self.timer = QTimer(self)
-        self.timer.timeout.connect(self.atualizar_interface)
+        self.timer.timeout.connect(self.update_interface)
         self.timer.start(3000) 
-        self.atualizar_interface() # Chama a primeira vez para não esperar 5s
-            
-    def atualizar_interface(self):
+        self.update_interface() # Chama a primeira vez para não esperar 5s
+    
+    
+    def default_image(self):
+        pixmap_padrao = QPixmap("assets/network-slash-fill.svg")
+        
+        # Redimensiona para ficar no mesmo padrão das capas de álbum
+        pixmap_padrao = pixmap_padrao.scaled(
+            100, 100,
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation
+        )
+        
+        # Joga na tela
+        self.music_image.setPixmap(pixmap_padrao)
+    
+    def update_interface(self):
         novo_nome = self.sp.music_name()
         
         if novo_nome != self.musica_atual:
@@ -50,17 +64,16 @@ class MusicWidget(QWidget):
             
             # Pega a URL e faz o download apenas quando a música muda
             url = self.sp.music_image()
-            response = requests.get(url)
             
-            # Importando imagem da musica
-            pixmap = QPixmap()
-            pixmap.loadFromData(response.content)
-            pixmap = pixmap.scaled(
-                200,
-                200,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation
-            )
-            
-            # Altera a imagem
-            self.music_image.setPixmap(pixmap)
+            if url:
+                response = requests.get(url)
+                pixmap = QPixmap()
+                pixmap.loadFromData(response.content)
+                pixmap = pixmap.scaled(
+                    200, 200,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
+                )
+                self.music_image.setPixmap(pixmap)
+            else:
+                self.default_image()
