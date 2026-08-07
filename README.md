@@ -4,15 +4,14 @@ Uma aplicação desktop desenvolvida em **Python + PyQt6** que se conecta à API
 
 O objetivo do projeto é praticar desenvolvimento desktop moderno utilizando APIs REST, autenticação OAuth, programação orientada a objetos e construção de interfaces gráficas com PyQt6.
 
----
+
 
 ## 📸 Demonstração
 
 > ![GIF Demonstração](assets/demonstração.gif)
 
-*(Adicione um GIF ou imagens da aplicação aqui.)*
 
----
+
 
 ## ✨ Funcionalidades
 
@@ -31,7 +30,6 @@ O objetivo do projeto é praticar desenvolvimento desktop moderno utilizando API
 - ✅ Música anterior
 - ✅ Interface moderna utilizando QSS
 
----
 
 # 🖥️ Interface
 
@@ -42,7 +40,6 @@ A aplicação é composta por três áreas principais:
 - Avatar do usuário
 - Nome da conta Spotify
 
----
 
 ### Informações da música
 
@@ -51,7 +48,6 @@ A aplicação é composta por três áreas principais:
 - Nome da música
 - Nome do artista
 
----
 
 ### Player
 
@@ -105,7 +101,6 @@ SpotLite
 - Python Dotenv
 - QSS (Qt Style Sheets)
 
----
 
 # 📚 Conceitos praticados
 
