@@ -66,6 +66,7 @@ class MusicPlayer(QWidget):
         self.btn_next.setIconSize(QSize(32, 32))
 
         main_layout.addWidget(self.slider)
+        info = self.sp.get_progress()
         main_layout.addLayout(botoes_layout)
         
     def change_icon(self, checked):
@@ -83,4 +84,11 @@ class MusicPlayer(QWidget):
                 else "assets/play-fill.svg"
             )
             self.btn_play.setIcon(QIcon(icon))
+        
+        info = self.sp.get_progress()
+
+        if info:
+            self.playing = info["playing"]
+            self.slider.setMaximum(info["duration"])
+            self.slider.setValue(info["progress"])
 

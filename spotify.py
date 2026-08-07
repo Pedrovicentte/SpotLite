@@ -67,6 +67,7 @@ class SpotifyAPI:
             return f"Nenhuma música tocando."
         return f"Artist: {track['item']['artists'][0]['name']} \n Song: {track['item']['name']}"
     
+    # MUSIC PLAYER
     def estate_playback(self, checked): 
         if checked:
             self.sp.pause_playback()            
@@ -78,3 +79,15 @@ class SpotifyAPI:
 
     def previous_music(self):
         self.sp.previous_track()
+        
+    def get_progress(self):
+        playback = self.current_playback()
+
+        if not playback:
+            return None
+
+        return {
+            "progress": playback["progress_ms"],
+            "duration": playback["item"]["duration_ms"],
+            "playing": playback["is_playing"]
+        }
