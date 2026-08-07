@@ -31,6 +31,4 @@ with open("assets/style.qss", "r", encoding="utf-8") as file:
     app.setStyleSheet(file.read())
     
 janela.show()
-
-
 app.exec()

@@ -35,7 +35,7 @@ class MusicWidget(QWidget):
         # 4. Cria um timer para atualizar 
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_interface)
-        self.timer.start(3000) 
+        self.timer.start(500) 
         self.update_interface() # Chama a primeira vez para não esperar 5s
     
     

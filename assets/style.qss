@@ -49,10 +49,10 @@ QWidget#MusicPlayer{
 
 /* O botão redondo principal (Play/Pause) */
 #playBtn {
-background-color: white; 
+    background-color: white; 
     border: none;
-    width: 64px;             /* Aumentou de 50 para 64 */
-    height: 64px;            /* Aumentou de 50 para 64 */
+    width: 64px;             
+    height: 64px;            
     border-radius: 32px;    
 }
 

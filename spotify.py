@@ -67,3 +67,14 @@ class SpotifyAPI:
             return f"Nenhuma música tocando."
         return f"Artist: {track['item']['artists'][0]['name']} \n Song: {track['item']['name']}"
     
+    def estate_playback(self, checked): 
+        if checked:
+            self.sp.pause_playback()            
+        else:
+            self.sp.start_playback()
+            
+    def next_music(self):
+        self.sp.next_track()
+
+    def previous_music(self):
+        self.sp.previous_track()
